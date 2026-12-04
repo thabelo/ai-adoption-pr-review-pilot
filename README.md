@@ -130,4 +130,4 @@ Implement `IReviewProvider` (`Name`, `Locality`, `ReviewAsync`), register it in 
 
 ---
 
-*Built with Claude Code as a planning and pair-programming partner. Every line was reviewed and tested by me, which is the same standard [`PLAN.md`](PLAN.md) proposes for the team.*
+*Planned and built with Claude Code as a pair-programming partner. I set the direction, made the design calls and checked the result: 67 automated tests, both sample reviews and every demo command run end to end. That is the working model [`PLAN.md`](PLAN.md) proposes for the team: AI drafts, a person stays accountable.*
