@@ -1,0 +1,33 @@
+{
+  // Policy as code: reviewed like any other change, enforced on every run.
+  "version": 1,
+  "defaultProvider": "simulated",
+
+  // Master switch for anything that sends code off the developer's machine.
+  // Flip to true only once security has approved a remote provider.
+  "allowRemoteProviders": false,
+
+  "providers": {
+    "simulated": { "enabled": true },
+    "claude": {
+      "enabled": false,
+      "approvalRef": null,
+      "model": "claude-opus-5-5",
+      "effort": "high",
+      "apiKeyEnvVar": "ANTHROPIC_API_KEY",
+      "baseUrl": null
+    }
+  },
+
+  "egress": {
+    "redactSecrets": true,
+    "excludePaths": ["**/*.pfx", "**/*.p12", "**/*.pem", "**/*.key", "**/.env", "**/.env.*", "**/appsettings.Production.json", "**/local.settings.json", "**/secrets.json", "**/secrets/**"],
+    "maxFiles": 50,
+    "maxTotalChars": 200000
+  },
+
+  "audit": {
+    // Run metadata, hashes and counts only. The log never contains code and there is no setting to change that.
+    "path": ".prreview/audit.jsonl"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "repository": "Shop.Api",
+  "branch": "feature/coupon-codes",
+  "title": "Support coupon codes when placing orders",
+  "description": "Customers can enter a coupon code at checkout. We look up the discount and email a confirmation."
+}

@@ -1,0 +1,8 @@
+bin/
+obj/
+review-out/
+.prreview/audit.jsonl
+*.user
+.vs/
+.idea/
+TestResults/

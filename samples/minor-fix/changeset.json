@@ -1,0 +1,6 @@
+{
+  "repository": "Sample.DotNetApp",
+  "branch": "feature/minor-fix",
+  "title": "Guard against division by zero in MathService",
+  "description": "Divide returned Infinity for a zero divisor, which leaked into invoice totals. It now throws, and a unit test covers the zero case."
+}

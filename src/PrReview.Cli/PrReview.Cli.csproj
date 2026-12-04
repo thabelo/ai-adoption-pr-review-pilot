@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>prreview</AssemblyName>
+    <RootNamespace>PrReview.Cli</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PrReview.Core\PrReview.Core.csproj" />
+    <ProjectReference Include="..\PrReview.Providers.Claude\PrReview.Providers.Claude.csproj" />
+  </ItemGroup>
+</Project>

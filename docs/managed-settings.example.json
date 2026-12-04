@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.pfx)",
+      "Read(**/*.pem)",
+      "Read(**/appsettings.Production.json)",
+      "Read(**/secrets/**)",
+      "WebFetch",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
+    ]
+  },
+  "allowedMcpServers": [],
+  "env": {
+    "CLAUDE_CODE_USE_FOUNDRY": "1",
+    "CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+    "OTEL_METRICS_EXPORTER": "otlp",
+    "OTEL_EXPORTER_OTLP_ENDPOINT": "https://otel-collector.internal.example:4317"
+  }
+}
