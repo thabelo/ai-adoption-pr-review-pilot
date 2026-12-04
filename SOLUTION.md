@@ -6,7 +6,7 @@
 
 The design choice that matters most: **local, deterministic facts first, model judgement second.** Roslyn computes what changed. A provider (the simulated one today, Claude later) turns those facts into a review. Every provider gets exactly the same guarded input.
 
-**In plain terms:** the tool first works out the facts about a change with ordinary code (no AI). It then asks a *provider* to write those facts up as a review. Today the provider is a set of rules that runs offline. Later it can be Claude, which adds judgement ("this rename will probably break the mobile client"). Claude gets the same facts and passes through the same safety gate. Terms are explained in the [Claude 101 glossary](docs/CLAUDE-101.md#glossary).
+**In plain terms:** the tool first works out the facts about a change with ordinary code (no AI). It then asks a *provider* to write those facts up as a review. Today the provider is a set of rules that runs offline. Later it can be Claude, which adds judgement ("this rename will probably break the mobile client"). Claude gets the same facts and passes through the same safety gate.
 
 ```mermaid
 flowchart LR

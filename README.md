@@ -1,17 +1,13 @@
 # AI Adoption Plan + local PR Review Assistant (.NET 8)
 
-[![CI](https://github.com/thabelo/ai-adoption-pr-review-pilot/actions/workflows/ci.yml/badge.svg)](https://github.com/thabelo/ai-adoption-pr-review-pilot/actions/workflows/ci.yml)
-
 Take-home for the **AI Lead** role. Two parts:
 
 | | What | Where |
 |---|---|---|
-| **Part 1** | 12-month AI adoption plan for D&E: roadmap, the Copilot → Claude Code rollout under strict security, and metrics | [`PLAN.md`](PLAN.md) · [visual roadmap](https://claude.ai/artifact/K7x5KxcAxqLwcizKYwUEzm) (one-page, interactive) |
+| **Part 1** | 12-month AI adoption plan for D&E: roadmap, the Copilot → Claude Code rollout under strict security, and metrics | [`PLAN.md`](PLAN.md) |
 | **Part 2** | `prreview`: a local, offline PR review assistant with a swappable provider and a policy-gated Claude adapter | this README, [`SOLUTION.md`](SOLUTION.md) |
 
 **See the output without running anything:** [low-risk review](docs/sample-reviews/minor-fix.md) · [high-risk review](docs/sample-reviews/risky-change.md) · [exact payload Claude would receive (dry run)](docs/sample-reviews/risky-change.claude-dry-run.txt)
-
-**New to Claude?** Read [`docs/CLAUDE-101.md`](docs/CLAUDE-101.md) first: what Claude and Claude Code are, how they differ from Copilot, safe habits, and a glossary.
 
 ## The tool in plain English
 
@@ -29,7 +25,7 @@ How it works, in five steps:
 
 ## Quick start
 
-Requires the **.NET 8 SDK** (pinned in `global.json`). The first `dotnet build` restores NuGet packages; after that the tool needs no network access, and nothing is posted to GitHub or anywhere else.
+Requires the **.NET 8 SDK**. The first `dotnet build` restores NuGet packages; after that the tool needs no network access, and nothing is posted to GitHub or anywhere else.
 
 ```bash
 dotnet build
@@ -122,10 +118,7 @@ src/PrReview.Cli/               `prreview` command-line tool
 tests/PrReview.Tests/           xUnit tests: analyzer, guard, pipeline, git loader, Claude prompt/parser
 samples/                        minor-fix (the brief's example) and risky-change
 .prreview/policy.json           policy as code (fail-closed defaults)
-CLAUDE.md + .claude/            Claude Code project standards: project guide, permission rules, /review-pr command
-docs/                           Claude 101 team guide, sample outputs, managed-settings example for the rollout
-.github/workflows/ci.yml        CI: vulnerable-package check, format check, build, 68 tests, and the demo path end to end
-Directory.Packages.props        every NuGet version in one place (central package management)
+docs/sample-reviews/            saved output of the two samples, plus the dry-run payload
 ```
 
 ## Adding a provider
@@ -134,4 +127,4 @@ Implement `IReviewProvider` (`Name`, `Locality`, `ReviewAsync`), register it in 
 
 ---
 
-*Planned and built with Claude Code as a pair-programming partner. I set the direction, made the design calls and checked the result: 68 automated tests (run in CI on every push), both sample reviews and every demo command run end to end. That is the working model [`PLAN.md`](PLAN.md) proposes for the team: AI drafts, a person stays accountable.*
+*Planned and built with Claude Code as a pair-programming partner. I set the direction, made the design calls and checked the result: 67 automated tests, both sample reviews and every demo command run end to end. That is the working model [`PLAN.md`](PLAN.md) proposes for the team: AI drafts, a person stays accountable.*

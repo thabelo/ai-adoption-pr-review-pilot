@@ -373,7 +373,6 @@ public static partial class ChangeAnalyzer
     [GeneratedRegex(@"^(Fact|Theory|Test|TestMethod|TestCase)(Attribute)?$")]
     private static partial Regex TestAttributeRegex();
 
-    // PackageReference in project files, or PackageVersion in Directory.Packages.props (central package management).
-    [GeneratedRegex(@"<Package(Reference|Version)\s+Include=""(?<n>[^""]+)""\s+Version=""(?<v>[^""]+)""")]
+    [GeneratedRegex(@"<PackageReference\s+Include=""(?<n>[^""]+)""\s+Version=""(?<v>[^""]+)""")]
     private static partial Regex PackageRegex();
 }

@@ -1,6 +1,0 @@
-# Normalise line endings in the repository so diffs and the line-based analyzer behave the same on every OS.
-* text=auto eol=lf
-
-*.png binary
-*.jpg binary
-*.pfx binary

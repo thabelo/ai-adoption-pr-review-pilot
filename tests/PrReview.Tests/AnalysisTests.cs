@@ -131,19 +131,6 @@ public class ChangeAnalyzerTests
     }
 
     [Fact]
-    public void DetectsPackageUpgrades_InCentralPackageManagement()
-    {
-        var f = AnalyzeOne(
-            "<PackageVersion Include=\"Polly\" Version=\"7.2.4\" />",
-            "<PackageVersion Include=\"Polly\" Version=\"8.4.1\" />",
-            "Directory.Packages.props");
-
-        var p = Assert.Single(f.Packages);
-        Assert.Equal("Polly", p.Name);
-        Assert.True(p.IsMajorBump);
-    }
-
-    [Fact]
     public void ReportsUntestedPublicMembers_UnlessATestMentionsThem()
     {
         var src = new FileChange("src/S.cs", ChangeStatus.Modified,

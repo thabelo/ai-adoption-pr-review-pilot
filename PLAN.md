@@ -10,7 +10,7 @@
 - **I build it, then step back:** champions own the standards by month 9, the platform team owns the tooling by month 12.
 - **What I need from you:** approval for a 60-day, 10-person pilot (~\$3k in licences plus training time), and Security named as co-owner.
 
-**Claude Code in one paragraph.** Copilot mostly *suggests the next lines* as you type. Claude Code *carries out a task*: a developer asks "add validation to this endpoint and write the tests", and it reads the code, makes the change, runs the build and tests, and shows the result for review. It asks before editing files or running commands. The developer stays the author. Team guide: [`docs/CLAUDE-101.md`](docs/CLAUDE-101.md).
+**Claude Code in one paragraph.** Copilot mostly *suggests the next lines* as you type. Claude Code *carries out a task*: a developer asks "add validation to this endpoint and write the tests", and it reads the code, makes the change, runs the build and tests, and shows the result for review. It asks before editing files or running commands. The developer stays the author.
 
 | Term | Meaning |
 |---|---|

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="..\PrReview.Core\PrReview.Core.csproj" />
-    <PackageReference Include="Anthropic" />
+    <PackageReference Include="Anthropic" Version="13.14.0" />
   </ItemGroup>
 </Project>

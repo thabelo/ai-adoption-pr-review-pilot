@@ -53,11 +53,7 @@ public static class ClaudePrompt
         {
             files = request.Facts.Files.Select(f => new
             {
-                f.Path,
-                f.Status,
-                f.IsTest,
-                f.Added,
-                f.Removed,
+                f.Path, f.Status, f.IsTest, f.Added, f.Removed,
                 members = f.Members.Select(m => new { m.Kind, member = m.Display, m.BeforeSignature, m.AfterSignature, m.IsPublicApi }),
                 newThrows = f.NewThrows,
                 staticAnalysis = f.Smells.Select(s => new { s.Rule, s.Severity, s.Line, s.Title }),
