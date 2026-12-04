@@ -1,5 +1,7 @@
 # AI Adoption Plan + local PR Review Assistant (.NET 8)
 
+[![CI](https://github.com/thabelo/ai-adoption-pr-review-pilot/actions/workflows/ci.yml/badge.svg)](https://github.com/thabelo/ai-adoption-pr-review-pilot/actions/workflows/ci.yml)
+
 Take-home for the **AI Lead** role. Two parts:
 
 | | What | Where |
@@ -27,7 +29,7 @@ How it works, in five steps:
 
 ## Quick start
 
-Requires the **.NET 8 SDK**. The first `dotnet build` restores NuGet packages; after that the tool needs no network access, and nothing is posted to GitHub or anywhere else.
+Requires the **.NET 8 SDK** (pinned in `global.json`). The first `dotnet build` restores NuGet packages; after that the tool needs no network access, and nothing is posted to GitHub or anywhere else.
 
 ```bash
 dotnet build
@@ -122,6 +124,8 @@ samples/                        minor-fix (the brief's example) and risky-change
 .prreview/policy.json           policy as code (fail-closed defaults)
 CLAUDE.md + .claude/            Claude Code project standards: project guide, permission rules, /review-pr command
 docs/                           Claude 101 team guide, sample outputs, managed-settings example for the rollout
+.github/workflows/ci.yml        CI: vulnerable-package check, format check, build, 68 tests, and the demo path end to end
+Directory.Packages.props        every NuGet version in one place (central package management)
 ```
 
 ## Adding a provider
@@ -130,4 +134,4 @@ Implement `IReviewProvider` (`Name`, `Locality`, `ReviewAsync`), register it in 
 
 ---
 
-*Planned and built with Claude Code as a pair-programming partner. I set the direction, made the design calls and checked the result: 67 automated tests, both sample reviews and every demo command run end to end. That is the working model [`PLAN.md`](PLAN.md) proposes for the team: AI drafts, a person stays accountable.*
+*Planned and built with Claude Code as a pair-programming partner. I set the direction, made the design calls and checked the result: 68 automated tests (run in CI on every push), both sample reviews and every demo command run end to end. That is the working model [`PLAN.md`](PLAN.md) proposes for the team: AI drafts, a person stays accountable.*

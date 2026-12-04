@@ -6,6 +6,9 @@ This file is the project guide Claude Code reads first. It is also the template 
 - Build: `dotnet build`
 - Test: `dotnet test` (must stay green; add a test with every behaviour change)
 - Run: `dotnet run --project src/PrReview.Cli -- review --changeset samples/minor-fix`
+- Format: `dotnet format whitespace` (CI fails on unformatted code)
+- Package versions live in `Directory.Packages.props`, not in project files.
+- If you change review output, regenerate `docs/sample-reviews/`: CI compares them with what the tool produces.
 
 ## Architecture rules (do not break)
 - Every provider call goes through `EgressGuard.Apply`. Never pass an unguarded `ChangeSet` to an `IReviewProvider`.

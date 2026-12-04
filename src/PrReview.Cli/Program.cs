@@ -11,10 +11,11 @@ using PrReview.Core.Providers.Simulated;
 using PrReview.Core.Rendering;
 using PrReview.Providers.Claude;
 
+// The extension point: register another IReviewProvider here (e.g. "claude-code" headless, an internal model).
+// Registering makes it visible; .prreview/policy.json decides whether it may run.
 var registry = new ProviderRegistry()
     .Register(SimulatedReviewProvider.ProviderName, new SimulatedReviewProvider().Description, ProviderLocality.Local, () => new SimulatedReviewProvider())
     .Register(ClaudeReviewProvider.ProviderName, new ClaudeReviewProvider().Description, ProviderLocality.Remote, () => new ClaudeReviewProvider());
-    // ↑ The extension point: register another IReviewProvider here (e.g. "claude-code" headless, an internal model).
 
 var opts = Args.Parse(args);
 try
