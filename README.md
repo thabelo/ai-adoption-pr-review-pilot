@@ -4,7 +4,7 @@ Take-home for the **AI Lead** role. Two parts:
 
 | | What | Where |
 |---|---|---|
-| **Part 1** | 12-month AI adoption plan for D&E: roadmap, the Copilot → Claude Code rollout under strict security, and metrics | [`PLAN.md`](PLAN.md) |
+| **Part 1** | 12-month AI adoption plan for D&E: roadmap, the Copilot → Claude Code rollout under strict security, and metrics | [`PLAN.md`](PLAN.md) · [visual roadmap](https://claude.ai/artifact/K7x5KxcAxqLwcizKYwUEzm) (one-page, interactive) |
 | **Part 2** | `prreview`: a local, offline PR review assistant with a swappable provider and a policy-gated Claude adapter | this README, [`SOLUTION.md`](SOLUTION.md) |
 
 **See the output without running anything:** [low-risk review](docs/sample-reviews/minor-fix.md) · [high-risk review](docs/sample-reviews/risky-change.md) · [exact payload Claude would receive (dry run)](docs/sample-reviews/risky-change.claude-dry-run.txt)
